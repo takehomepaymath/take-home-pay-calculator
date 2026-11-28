@@ -1,8 +1,7 @@
 # Take Home Pay Calculator 2027
 
 Open-source 2027 US paycheck / take-home pay calculator — the exact tax math behind [takehomepaymath.com](https://takehomepaymath.com). Zero dependencies, works in Node and in the browser.
-
-**Live demo:** https://YOUR-USERNAME.github.io/take-home-pay-calculator/ (replace `YOUR-USERNAME` with the GitHub username once Pages is enabled)
+**Live demo:** https://takehomepaymath.github.io/take-home-pay-calculator/
 **Full calculators:** https://takehomepaymath.com
 
 ## What it does
