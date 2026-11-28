@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Take Home Pay Calculator 2027 — Open-source demo</title>
+<meta name="description" content="Free open-source 2027 US take-home pay calculator. Federal + state tax math (single & joint) with city tax. The same math behind takehomepaymath.com.">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:#FBF4FD;color:#111827;line-height:1.6}
+  header{background:linear-gradient(135deg,#421B50,#5C1680 55%,#650D85);color:#fff;padding:36px 20px;text-align:center}
+  header h1{margin:0;font-size:30px;line-height:1.2}
+  header p{margin:10px auto 0;max-width:640px;opacity:.92}
+  header a{color:#34D399}
+  main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+  .card{background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:22px;box-shadow:0 2px 12px rgba(66,27,80,.06)}
+  label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+  input,select{width:100%;padding:11px 12px;font-size:16px;border:1px solid #D1D5DB;border-radius:8px;background:#fff}
+  button{margin-top:18px;width:100%;padding:13px;background:#009E79;color:#fff;border:0;border-radius:8px;font-size:17px;font-weight:700;cursor:pointer}
+  button:hover{background:#008a6a}
+  #out{margin-top:20px}
+  .take{font-size:14px;color:#6B7280}
+  .bignum{font-size:38px;font-weight:800;color:#421B50;line-height:1.1}
+  .per{font-size:15px;margin-top:4px}
+  .rows{margin-top:14px;border-top:1px solid #E5E7EB;padding-top:12px;font-size:15px;line-height:1.9}
+  .note{font-size:13px;color:#6B7280;margin-top:12px}
+  h2{font-size:21px;margin:34px 0 10px;color:#421B50}
+  ul{margin:8px 0;padding-left:22px}
+  a{color:#007A5E}
+  footer{max-width:720px;margin:0 auto;padding:0 16px 40px;font-size:13px;color:#6B7280}
+  code{background:#F3E8F7;padding:1px 6px;border-radius:5px;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Take Home Pay Calculator 2027</h1>
+  <p>Open-source demo — the same 2027 tax math behind <a href="https://takehomepaymath.com">takehomepaymath.com</a>. Free, no sign-up, nothing leaves your browser.</p>
+</header>
+<main>
+  <div class="card">
+    <label for="salary">Annual salary ($)</label>
+    <input id="salary" type="number" value="60000" min="0" step="1000">
+    <label for="status">Filing status</label>
+    <select id="status"><option value="single">Single</option><option value="joint">Married filing jointly</option></select>
+    <label for="state">State</label>
+    <select id="state">
+      <option value="TX">Texas (no state tax)</option>
+      <option value="CA">California</option>
+      <option value="FL">Florida (no state tax)</option>
+      <option value="NY">New York</option>
+      <option value="IL">Illinois</option>
+      <option value="OH" selected>Ohio</option>
+      <option value="NC">North Carolina</option>
+      <option value="VA">Virginia</option>
+      <option value="MD">Maryland</option>
+      <option value="AZ">Arizona</option>
+      <option value="MI">Michigan</option>
+      <option value="PA">Pennsylvania</option>
+      <option value="GA">Georgia</option>
+      <option value="OTHER">Other (federal only)</option>
+    </select>
+    <div id="citywrap" style="display:none">
+      <label for="city">Ohio city tax</label>
+      <select id="city">
+        <option value="0">No city tax</option>
+        <option value="0.025">Columbus — 2.5%</option>
+        <option value="0.025">Cleveland — 2.5%</option>
+        <option value="0.025">Canton — 2.5%</option>
+      </select>
+    </div>
+    <button id="btn">Calculate take-home pay</button>
+    <div id="out"></div>
+    <p class="note">Single filer, no dependents, wages only, no 401(k). Figures are rounded; the site's tables can show $1 less (they subtract rounded lines, this demo rounds the exact total). This is general information, not tax advice.</p>
+  </div>
+
+  <h2>More free 2027 calculators</h2>
+  <ul>
+    <li><a href="https://takehomepaymath.com/paycheck-calculator/">2027 Paycheck Calculator</a> — every state, hourly or salary</li>
+    <li><a href="https://takehomepaymath.com/paycheck-calculator/ohio/">Ohio Paycheck Calculator (full)</a> — worked examples, city tax, withholding</li>
+    <li><a href="https://takehomepaymath.com/no-tax-on-overtime-calculator/">No Tax on Overtime Calculator</a></li>
+    <li><a href="https://takehomepaymath.com/tax-refund-estimator/">Tax Refund Estimator</a></li>
+    <li><a href="https://takehomepaymath.com/minimum-wage-2027/">Minimum Wage 2027</a></li>
+    <li><a href="https://takehomepaymath.com/annual-income/">Annual Income Calculator</a></li>
+  </ul>
+
+  <h2>About this demo</h2>
+  <p>This page runs the open-source <code>take-home-pay.js</code> library (v1.0.0) — the exact 2027 tax math behind takehomepaymath.com. Federal figures come from IRS Revenue Procedure 2026-35; state figures from each state's law (Ohio ORC §5747.02, Virginia §58.1-320, and others — see the library source). California's 2027 brackets are labelled projected until the FTB publishes final schedules.</p>
+  <p>Get the code, run the tests, or use the library in your own project: <a href="https://github.com/YOUR-USERNAME/take-home-pay-calculator">github.com/YOUR-USERNAME/take-home-pay-calculator</a> (replace <code>YOUR-USERNAME</code> with the GitHub username once the repo is created). MIT licensed.</p>
+</main>
+<footer>
+  Take Home Pay 2027 · <a href="https://takehomepaymath.com">takehomepaymath.com</a> · Figures for income earned in 2027, filed early 2028.
+</footer>
+<script>
+// Inlined copy of ../take-home-pay.js v1.0.0 (so this demo page is self-contained).
+// Canonical source: take-home-pay.js at the repo root.
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.TakeHomePay = factory();
+}(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+  var STD = { single: 16600, joint: 33200 };
+  var BR = {
+    single: [[12800, 0.10], [52025, 0.12], [109125, 0.22], [208325, 0.24], [264550, 0.32], [661375, 0.35], [Infinity, 0.37]],
+    joint: [[25600, 0.10], [104050, 0.12], [218250, 0.22], [416650, 0.24], [529100, 0.32], [793650, 0.35], [Infinity, 0.37]]
+  };
+  var CA_BR = [[11456, 0.01], [27157, 0.02], [42861, 0.04], [59498, 0.06], [75197, 0.08], [384109, 0.093], [460927, 0.103], [768213, 0.113], [Infinity, 0.123]];
+  var NY_BR = {
+    single: [[8500, 0.038], [11700, 0.043], [13900, 0.0505], [80650, 0.053], [215400, 0.058], [1077550, 0.0685], [5000000, 0.0965], [25000000, 0.103], [Infinity, 0.109]],
+    joint: [[17150, 0.038], [23600, 0.043], [27900, 0.0505], [161550, 0.053], [323200, 0.058], [2154100, 0.0685], [5000000, 0.0965], [25000000, 0.103], [Infinity, 0.109]]
+  };
+  var FLAT = { IL: 0.0495, AZ: 0.025, PA: 0.0307, GA: 0.0499, NC: 0.0349 };
+  var FLAT_NAMES = { IL: 'Illinois', AZ: 'Arizona', PA: 'Pennsylvania', GA: 'Georgia', NC: 'North Carolina' };
+  var SS_WAGE_BASE = 192300;
+  function bracketTax(taxable, brackets) {
+    var tax = 0, prev = 0;
+    for (var i = 0; i < brackets.length; i++) {
+      var top = brackets[i][0], rate = brackets[i][1];
+      if (taxable > prev) { tax += (Math.min(taxable, top) - prev) * rate; prev = top; }
+      else break;
+    }
+    return tax;
+  }
+  function stateTax(gross, filingStatus, state) {
+    var st = filingStatus === 'joint' ? 'joint' : 'single';
+    if (state === 'TX' || state === 'FL') return { tax: 0, note: (state === 'TX' ? 'Texas' : 'Florida') + ' has no state income tax.' };
+    if (state === 'CA') {
+      var caStd = st === 'joint' ? 11800 : 5900;
+      var caBr = CA_BR;
+      if (st === 'joint') caBr = CA_BR.map(function (b) { return [b[0] === Infinity ? Infinity : b[0] * 2, b[1]]; });
+      return { tax: bracketTax(Math.max(0, gross - caStd), caBr) + gross * 0.014,
+               note: 'California: 2026 FTB brackets, labelled projected (FTB publishes 2027 schedules in fall 2027), plus the final 1.4% SDI rate (EDD, 2027).' };
+    }
+    if (state === 'NY') {
+      var nyStd = st === 'joint' ? 16050 : 8000;
+      return { tax: bracketTax(Math.max(0, gross - nyStd), NY_BR[st]),
+               note: 'New York: enacted 2027 rates with the ' + nyStd + ' standard deduction. New York City and Yonkers local taxes are not included.' };
+    }
+    if (state === 'OH') {
+      var ohTier = gross <= 40000 ? 2400 : gross <= 80000 ? 2150 : gross < 500000 ? 1900 : 0;
+      var ohEx = ohTier * (st === 'joint' ? 2 : 1);
+      var ohTaxable = Math.max(0, gross - ohEx);
+      return { tax: ohTaxable <= 26050 ? 0 : 332 + (ohTaxable - 26050) * 0.0275,
+               note: 'Ohio: $332 plus 2.75% of Ohio taxable income over $26,050 (ORC \u00A75747.02 as amended by H.B. 96), after the personal exemption ($2,400 / $2,150 / $1,900 by income, current published amounts). City tax is not included.' };
+    }
+    if (state === 'VA') {
+      var vaDed = st === 'joint' ? 18400 : 9200;
+      var vaEx = st === 'joint' ? 1860 : 930;
+      return { tax: bracketTax(Math.max(0, gross - vaDed - vaEx), [[3000, 0.02], [5000, 0.03], [17000, 0.05], [Infinity, 0.0575]]),
+               note: 'Virginia: 2027 standard deduction $9,200 single / $18,400 joint (Va. Code \u00A758.1-322.03) and $930 personal exemption per person; brackets 2%/3%/5%/5.75% (\u00A758.1-320). No local income tax.' };
+    }
+    if (state === 'MD') {
+      var mdBr = st === 'joint'
+        ? [[1000, 0.02], [2000, 0.03], [3000, 0.04], [150000, 0.0475], [175000, 0.05], [225000, 0.0525], [300000, 0.055], [600000, 0.0575], [1200000, 0.0625], [Infinity, 0.065]]
+        : [[1000, 0.02], [2000, 0.03], [3000, 0.04], [100000, 0.0475], [125000, 0.05], [150000, 0.0525], [250000, 0.055], [500000, 0.0575], [1000000, 0.0625], [Infinity, 0.065]];
+      var mdStd = st === 'joint' ? 6800 : 3400;
+      var mdEx1 = st === 'joint'
+        ? (gross <= 150000 ? 3200 : gross <= 175000 ? 1600 : gross <= 200000 ? 800 : 0)
+        : (gross <= 100000 ? 3200 : gross <= 125000 ? 1600 : gross <= 150000 ? 800 : 0);
+      var mdEx = mdEx1 * (st === 'joint' ? 2 : 1);
+      var mdTax = bracketTax(Math.max(0, gross - mdStd - mdEx), mdBr);
+      var famli = Math.min(gross, SS_WAGE_BASE) * 0.0045;
+      return { tax: mdTax + famli,
+               note: 'Maryland: 2027 brackets with the 2026 standard deduction $3,400 single / $6,800 joint (2027 amount not yet published) and $3,200 personal exemption per person, phased out above $100,000 single / $150,000 joint; includes the 0.45% FAMLI employee contribution on wages up to $192,300. County tax (2.25%\u20133.30%) is not included.' };
+    }
+    if (state === 'MI') {
+      var miEx = st === 'joint' ? 11800 : 5900;
+      return { tax: Math.max(0, gross - miEx) * 0.0425,
+               note: 'Michigan: flat 4.25% on (gross \u2212 personal exemption $5,900 single / $11,800 joint, 2026 published amount \u2014 2027 indexed amount not yet published). City income tax is not included.' };
+    }
+    if (FLAT[state]) {
+      return { tax: Math.max(0, gross - STD[st]) * FLAT[state],
+               note: FLAT_NAMES[state] + ': simplified estimate \u2014 the flat ' + (FLAT[state] * 100).toFixed(2) + '% rate applied after the federal standard deduction; state-specific exemptions and local taxes are not modelled.' };
+    }
+    return { tax: 0, note: 'Federal taxes only \u2014 this state is not modelled yet.' };
+  }
+  function takeHomePay(gross, opts) {
+    opts = opts || {};
+    var st = opts.filingStatus === 'joint' ? 'joint' : 'single';
+    var state = opts.state || 'TX';
+    var cityRate = opts.cityRate || 0;
+    gross = Math.max(0, +gross || 0);
+    var federal = bracketTax(Math.max(0, gross - STD[st]), BR[st]);
+    var socialSecurity = Math.min(gross, SS_WAGE_BASE) * 0.062;
+    var medicare = gross * 0.0145 + Math.max(0, gross - (st === 'joint' ? 250000 : 200000)) * 0.009;
+    var sc = stateTax(gross, st, state);
+    var cityTax = gross * cityRate;
+    var takeHome = Math.max(0, gross - federal - socialSecurity - medicare - sc.tax - cityTax);
+    return { gross: gross, federal: federal, socialSecurity: socialSecurity, medicare: medicare, fica: socialSecurity + medicare, stateTax: sc.tax, stateNote: sc.note, cityTax: cityTax, takeHome: takeHome, monthly: takeHome / 12, biweekly: takeHome / 26, weekly: takeHome / 52, effectiveRate: gross > 0 ? (gross - takeHome) / gross : 0 };
+  }
+  return { takeHomePay: takeHomePay, stateTax: stateTax, bracketTax: bracketTax, taxYear: 2027, ssWageBase: SS_WAGE_BASE, version: '1.0.0' };
+}));
+</script>
+<script>
+(function(){
+  function fmt(n){ return "$" + Math.round(n).toLocaleString("en-US"); }
+  function fmt2(n){ return "$" + n.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+  var salaryEl = document.getElementById('salary'), statusEl = document.getElementById('status'),
+      stateEl = document.getElementById('state'), cityEl = document.getElementById('city'),
+      cityWrap = document.getElementById('citywrap'), out = document.getElementById('out');
+  function run(){
+    var state = stateEl.value;
+    cityWrap.style.display = state === 'OH' ? 'block' : 'none';
+    var cityRate = state === 'OH' ? (parseFloat(cityEl.value) || 0) : 0;
+    var r = TakeHomePay.takeHomePay(salaryEl.value, { filingStatus: statusEl.value, state: state === 'OTHER' ? 'XX' : state, cityRate: cityRate });
+    var rows = 'Federal income tax: <b>' + fmt(r.federal) + '</b><br>' +
+      'Social Security: <b>' + fmt(r.socialSecurity) + '</b><br>' +
+      'Medicare: <b>' + fmt(r.medicare) + '</b><br>' +
+      'State tax: <b>' + fmt(r.stateTax) + '</b>' +
+      (r.cityTax > 0 ? '<br>City tax: <b>' + fmt(r.cityTax) + '</b>' : '');
+    out.innerHTML =
+      '<div class="take">You take home</div>' +
+      '<div class="bignum">' + fmt(r.takeHome) + ' <span style="font-size:16px;font-weight:600">a year</span></div>' +
+      '<div class="per">about ' + fmt(r.monthly) + ' a month · ' + fmt2(r.biweekly) + ' every two weeks</div>' +
+      '<div class="rows">' + rows + '</div>' +
+      '<p class="note">' + r.stateNote + '</p>';
+  }
+  document.getElementById('btn').addEventListener('click', run);
+  [salaryEl, statusEl, stateEl, cityEl].forEach(function(el){ el.addEventListener('input', run); el.addEventListener('change', run); });
+  run();
+})();
+</script>
+</body>
+</html>
