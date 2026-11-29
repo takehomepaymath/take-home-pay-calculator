@@ -1,6 +1,7 @@
 # Take Home Pay Calculator 2027
 
 Open-source 2027 US paycheck / take-home pay calculator — the exact tax math behind [takehomepaymath.com](https://takehomepaymath.com). Zero dependencies, works in Node and in the browser.
+
 **Live demo:** https://takehomepaymath.github.io/take-home-pay-calculator/
 **Full calculators:** https://takehomepaymath.com
 
@@ -32,6 +33,12 @@ In the browser, load `take-home-pay.js` and use `window.TakeHomePay.takeHomePay(
 | Michigan | $48,159 |
 
 These are the figures published on takehomepaymath.com. Run `node test.js` to verify them — all 11 checks pass.
+
+## 2027 verification
+
+The 2027 federal figures in this library are verified against **IRS Revenue Procedure 2026-35** (news release IR-2026-133, Nov 5, 2026) and the **Social Security Administration** (2027 wage base $192,300): standard deductions single $16,600 / joint $33,200, the seven single brackets (10% to $12,800 through 37% over $661,375), FICA 6.2% / 1.45% plus the 0.9% additional Medicare tax over $200,000 single / $250,000 joint, and the worked checks ($50,000 → $42,423; $60,000 → $50,458; $85,000 → $68,908, single filer, Texas). Run `node test-2027.js` — 40 checks pass. How every figure is verified is documented at https://takehomepaymath.com/methodology/.
+
+Not yet in this library: the OBBBA no-tax-on-overtime deduction (up to $12,500 single / $25,000 joint, IRS Notice 2025-69) and head-of-household filing status — both are documented TODOs in `test-2027.js`, not passing tests. The full overtime calculator is at https://takehomepaymath.com/no-tax-on-overtime-calculator/.
 
 ## States covered
 
